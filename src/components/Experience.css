@@ -1,0 +1,135 @@
+.experience-section {
+  background: #1a1a1a;
+  padding: 80px 40px;
+  color: white;
+}
+
+.experience-title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  color: #f3b343; /* yellow-orange */
+  margin-bottom: 50px;
+}
+
+/* Timeline Container */
+.timeline {
+  position: relative;
+  width: 80%;
+  margin: auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Center Vertical Line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  background: #f3b343;
+  transform: translateX(-50%);
+}
+
+/* Each Item */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 30px;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+}
+
+/* Line Dot Number */
+.timeline-dot {
+  position: absolute;
+  top: 20px;
+  left: -25px;
+  background: #f3b343;
+  color: #000;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+  left: auto;
+  right: -25px;
+}
+
+/* Cards */
+.timeline-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  color: #222;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  border-left: 6px solid #f3b343;
+  cursor: pointer;
+}
+
+.timeline-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Title */
+.timeline-role {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000;
+}
+
+.timeline-company {
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.timeline-date {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f3b343;
+  margin-bottom: 15px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even),
+  .timeline-item:nth-child(odd) {
+    width: 100%;
+    left: 0;
+    padding-left: 40px;
+    margin-bottom: 40px;
+  }
+
+  .timeline-dot {
+    left: -10px !important;
+    right: auto !important;
+  }
+}

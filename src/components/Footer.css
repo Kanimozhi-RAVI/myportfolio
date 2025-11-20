@@ -1,0 +1,64 @@
+/* ---------- FOOTER MAIN ---------- */
+.footer {
+  background: linear-gradient(to bottom, #0a0a0a, #000);
+  padding: 50px 20px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- NAME TEXT ---------- */
+.footer-name {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff, #888, #ffffff);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: -200px; }
+  100% { background-position: 200px; }
+}
+
+/* ---------- ICON CONTAINER ---------- */
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+/* ---------- ICONS ---------- */
+.icon {
+  font-size: 30px;
+  color: #fff;
+  transition: 0.35s ease;
+  position: relative;
+}
+
+/* Glow hover */
+.icon:hover {
+  transform: translateY(-6px) scale(1.1);
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff, 0 0 25px #00eaff;
+}
+
+/* ---------- COPYRIGHT ---------- */
+.footer-copy {
+  margin-top: 15px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+}
+
+/* Subtle fade animation when entering view */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+}
