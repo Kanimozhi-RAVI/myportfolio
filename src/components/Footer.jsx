@@ -24,7 +24,7 @@ export default function Footer() {
         </a>
 
         <a 
-          href="#" 
+          href="https://www.linkedin.com/in/kanimozhi-ravi-628b35257" 
           target="_blank" 
           rel="noreferrer" 
           className="icon linkedin"
@@ -35,7 +35,7 @@ export default function Footer() {
         </a>
 
         <a 
-          href="mailto:kanimozhi@gmail.com" 
+          href="mailto:mozhi9605@gmail.com" 
           className="icon mail"
           data-aos="zoom-in"
           data-aos-delay="400"

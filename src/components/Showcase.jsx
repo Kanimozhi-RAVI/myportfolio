@@ -1,25 +1,28 @@
 import React from "react";
 import "./Showcase.css";
+ import mobile from '../assets/mobile.jpg';
+ import webdesign from '../assets/web.avif';
+ import htmlandcss from '../assets/htmlandcss.jpg';
 
 export default function Showcase() {
   const items = [
+    // {
+    //   img:imge,
+    //   title: "3D Animation",
+    //   desc: "I create interactive and visually stunning 3D concepts that enhance user experience."
+    // },
     {
-      img: "/mnt/data/67ab7608-3e82-416a-9332-b0454836d1a1.png",
-      title: "3D Animation",
-      desc: "I create interactive and visually stunning 3D concepts that enhance user experience."
-    },
-    {
-      img: "/mnt/data/0cb3215f-688a-476b-95a6-fa3242781223.png",
+      img:webdesign,
       title: "Web Design",
       desc: "I design modern UI layouts that convert ideas into beautiful user-focused designs."
     },
     {
-      img: "/assets/mobile.jpg",
+      img:mobile,
       title: "Mobile Design",
       desc: "I craft intuitive mobile-first UI with clean layouts and smooth navigation."
     },
     {
-      img: "/assets/code.jpg",
+      img: htmlandcss,
       title: "HTML/CSS Development",
       desc: "Pixel-perfect, responsive & cross-browser friendly static UI development."
     },

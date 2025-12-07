@@ -8,7 +8,7 @@ export default function Experience() {
       role: " Junior React Developer",
       company: "Ebrain Technologies",
       duration: "2024 - Present",
-      desc: "Developing modern UI components, working with React, Redux-Saga, API integrations & improving UI/UX.",
+      desc: "Built modern web interfaces using React and Redux-Saga for state management.Connected frontend with multiple backend APIs for real-time data.Created editable contact forms and vendor dashboards with inline loaders.Optimized tables with active/inactive tabs and search functionality.Improved overall user experience with intuitive, responsive designs",
       color: "orange",
     },
     // {

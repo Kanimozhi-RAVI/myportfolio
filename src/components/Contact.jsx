@@ -1,49 +1,88 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Contact.css";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    user_name: "",
+    user_email: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  // SEND EMAIL FUNCTION
+  const sendEmail = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:5000/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("Message Sent Successfully!");
+        setFormData({ user_name: "", user_email: "", message: "" });
+      } else {
+        alert("Failed to Send Message");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Something went wrong!");
+    }
+  };
+
   return (
-    <section 
-      className="contact-section" 
-      id="contact"
-      data-aos="fade-up"
-      data-aos-duration="1200"
-    >
-      <h2 className="contact-title" data-aos="fade-down">Get In Touch</h2>
+    <section className="contact-section" id="contact">
+      <h2 className="contact-title">Get In Touch</h2>
 
       <div className="contact-container">
-
-        <form className="contact-form" data-aos="zoom-in" data-aos-delay="200">
-
-          {/* NAME */}
-          <div className="input-group" data-aos="fade-right" data-aos-delay="300">
-            <input type="text" required />
+        <form onSubmit={sendEmail} className="contact-form">
+          
+          <div className="input-group">
+            <input
+              type="text"
+              name="user_name"
+              required
+              value={formData.user_name}
+              onChange={handleChange}
+            />
             <label>Your Name</label>
           </div>
 
-          {/* EMAIL */}
-          <div className="input-group" data-aos="fade-right" data-aos-delay="400">
-            <input type="email" required />
+          <div className="input-group">
+            <input
+              type="email"
+              name="user_email"
+              required
+              value={formData.user_email}
+              onChange={handleChange}
+            />
             <label>Your Email</label>
           </div>
 
-          {/* MESSAGE */}
-          <div 
-            className="input-group textarea-group" 
-            data-aos="fade-right" 
-            data-aos-delay="500"
-          >
-            <textarea rows="5" required></textarea>
+          <div className="input-group textarea-group">
+            <textarea
+              rows="5"
+              name="message"
+              required
+              value={formData.message}
+              onChange={handleChange}
+            ></textarea>
             <label>Your Message</label>
           </div>
 
-          {/* BUTTON */}
-          <button 
-            type="submit" 
-            className="contact-btn"
-            data-aos="zoom-in"
-            data-aos-delay="600"
-          >
+          <button type="submit" className="contact-btn">
             <span>Send Message</span>
           </button>
 
